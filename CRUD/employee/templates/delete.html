@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Xóa Nhân Viên</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #fa709a 0%, #fee140 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .confirm-container {
+            background-color: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+            padding: 40px;
+            width: 100%;
+            max-width: 500px;
+            text-align: center;
+        }
+
+        .warning-icon {
+            font-size: 5rem;
+            margin-bottom: 20px;
+        }
+
+        h1 {
+            color: #333;
+            margin-bottom: 20px;
+            font-size: 1.8rem;
+        }
+
+        .employee-info {
+            background-color: #fff3cd;
+            border: 2px solid #ffc107;
+            border-radius: 10px;
+            padding: 20px;
+            margin: 25px 0;
+            text-align: left;
+        }
+
+        .info-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 8px 0;
+            border-bottom: 1px solid #ffe69c;
+        }
+
+        .info-row:last-child {
+            border-bottom: none;
+        }
+
+        .info-label {
+            font-weight: 600;
+            color: #856404;
+        }
+
+        .info-value {
+            color: #333;
+        }
+
+        .warning-message {
+            color: #d32f2f;
+            font-weight: bold;
+            margin-bottom: 25px;
+            font-size: 1.1rem;
+        }
+
+        .btn-group {
+            display: flex;
+            gap: 15px;
+            margin-top: 30px;
+        }
+
+        .btn {
+            flex: 1;
+            padding: 14px;
+            border: none;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            text-align: center;
+            display: inline-block;
+        }
+
+        .btn-danger {
+            background: linear-gradient(135deg, #fa709a 0%, #fee140 100%);
+            color: white;
+        }
+
+        .btn-danger:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(250, 112, 154, 0.4);
+        }
+
+        .btn-secondary {
+            background-color: #e0e0e0;
+            color: #555;
+        }
+
+        .btn-secondary:hover {
+            background-color: #d0d0d0;
+            transform: translateY(-2px);
+        }
+    </style>
+</head>
+
+<body>
+    <div class="confirm-container">
+        <div class="warning-icon">⚠️</div>
+        <h1>Xác Nhận Xóa Nhân Viên</h1>
+
+        <p class="warning-message">Bạn có chắc chắn muốn xóa nhân viên này không?</p>
+
+        <div class="employee-info">
+            <div class="info-row">
+                <span class="info-label">Mã Nhân Viên:</span>
+                <span class="info-value">{{ employee.emp_id }}</span>
+            </div>
+            <div class="info-row">
+                <span class="info-label">Tên Nhân Viên:</span>
+                <span class="info-value">{{ employee.emp_name }}</span>
+            </div>
+            <div class="info-row">
+                <span class="info-label">Phòng Ban:</span>
+                <span class="info-value">{{ employee.emp_dept }}</span>
+            </div>
+        </div>
+
+        <form action="{% url 'delete_employee' employee.pk %}" method="POST"
+            style="display: inline-block; width: 100%;">
+            {% csrf_token %}
+            <div class="btn-group">
+                <button type="submit" class="btn btn-danger">🗑️ Xóa</button>
+                <a href="{% url 'home' %}" class="btn btn-secondary">❌ Hủy</a>
+            </div>
+        </form>
+    </div>
+</body>
+
+</html>

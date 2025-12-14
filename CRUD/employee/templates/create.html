@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tạo Nhân Viên Mới</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .form-container {
+            background-color: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+            padding: 40px;
+            width: 100%;
+            max-width: 500px;
+        }
+
+        h1 {
+            color: #333;
+            text-align: center;
+            margin-bottom: 30px;
+            font-size: 2rem;
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            color: #555;
+            font-weight: 600;
+            font-size: 0.95rem;
+        }
+
+        input[type="text"],
+        input[type="number"] {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        input[type="text"]:focus,
+        input[type="number"]:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+
+        .btn-group {
+            display: flex;
+            gap: 15px;
+            margin-top: 30px;
+        }
+
+        .btn {
+            flex: 1;
+            padding: 14px;
+            border: none;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            text-align: center;
+            display: inline-block;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        .btn-secondary {
+            background-color: #e0e0e0;
+            color: #555;
+        }
+
+        .btn-secondary:hover {
+            background-color: #d0d0d0;
+            transform: translateY(-2px);
+        }
+
+        .required {
+            color: #f5576c;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="form-container">
+        <h1>➕ Tạo Nhân Viên Mới</h1>
+
+        <form action="{% url 'create_employee' %}" method="POST">
+            {% csrf_token %}
+
+            <div class="form-group">
+                <label for="emp_id">Mã Nhân Viên <span class="required">*</span></label>
+                <input type="number" id="emp_id" name="emp_id" required placeholder="Nhập mã nhân viên">
+            </div>
+
+            <div class="form-group">
+                <label for="emp_name">Tên Nhân Viên <span class="required">*</span></label>
+                <input type="text" id="emp_name" name="emp_name" required placeholder="Nhập tên nhân viên">
+            </div>
+
+            <div class="form-group">
+                <label for="emp_dept">Phòng Ban <span class="required">*</span></label>
+                <input type="text" id="emp_dept" name="emp_dept" required placeholder="Nhập phòng ban">
+            </div>
+
+            <div class="btn-group">
+                <button type="submit" class="btn btn-primary">💾 Lưu</button>
+                <a href="{% url 'home' %}" class="btn btn-secondary">❌ Hủy</a>
+            </div>
+        </form>
+    </div>
+</body>
+
+</html>
